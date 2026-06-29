@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Test API phụ</title>
+</head>
+<body>
+    <h3>Test API phụ</h3>
+    <p>File này chỉ để test nhanh. Khi chạy thật có thể xóa.</p>
+
+    <form id="form">
+        <input name="uid" placeholder="uid" value="test_user"><br><br>
+        <input name="loaithe" placeholder="loaithe" value="VIETTEL"><br><br>
+        <input name="menhgia" placeholder="menhgia" value="100000"><br><br>
+        <input name="seri" placeholder="seri"><br><br>
+        <input name="mathe" placeholder="mathe"><br><br>
+        <button type="submit">Gửi test</button>
+    </form>
+
+    <pre id="result"></pre>
+
+    <script>
+    document.querySelector('#form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const fd = new FormData(e.target);
+
+        const res = await fetch('api/nap-the.php', {
+            method: 'POST',
+            body: fd
+        });
+
+        const text = await res.text();
+        document.querySelector('#result').textContent = text;
+    });
+    </script>
+</body>
+</html>
